@@ -288,7 +288,7 @@ class offlinequiz_page_scanner {
      */
     public function convertfile($file, $newfile) {
         $command = [
-            'convert %s %s',
+            'convert',
             $file,
             $newfile,
         ];
