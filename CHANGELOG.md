@@ -1,5 +1,12 @@
 CHANGELOG
 =========
+5.2.1
+-----------------
+* [Security] Fixed another remote code execution with uploading arbitrary files.
+* [Bug] Fixed that searching for question banks didn't work in the select question bank menu.
+* [Bug] Fixed that LaTeX questionnaires not compilable if questions or answers contain text formatting.
+* [Bug] Fixed deleted the obsolete "groupmembersonly" feature which produced some debug messages and error messages in moodle 5.3.
+
 5.2.0
 -----------------
 * [Feature] 5.2 compatible version
