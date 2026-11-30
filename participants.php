@@ -603,8 +603,64 @@ switch($mode) {
                     $files[] = $realfilename;
                 }
             }
+            $pdfs = false;
+            foreach ($files as $file) {
+                $mimetype = mimeinfo('type', $file);
+                if ($mimetype == 'application/pdf') {
+                    $newfile = $file . '-%03d.tiff';
 
-            if (empty($files)) {
+                    $input = $tempdir . '/' . $file;
+                    $output = $tempdir . '/' . $newfile;
+
+                    $command = [
+                        'convert',
+                        '-type',
+                        'grayscale',
+                        '-density',
+                        '300',
+                        $input,
+                        $output,
+                    ];
+
+                    $descriptorspec = [
+                        0 => ['pipe', 'r'],
+                        1 => ['pipe', 'w'],
+                        2 => ['pipe', 'w'],
+                    ];
+
+                    $process = proc_open($command, $descriptorspec, $pipes);
+
+                    if (!is_resource($process)) {
+                        $returncode = -1;
+                    } else {
+                        fclose($pipes[0]);
+
+                        $stdout = stream_get_contents($pipes[1]);
+                        $stderr = stream_get_contents($pipes[2]);
+
+                        fclose($pipes[1]);
+                        fclose($pipes[2]);
+
+                        $returncode = proc_close($process);
+                    }
+
+                    if ($returncode === 0) {
+                        unlink($input);
+                    } else {
+                        echo $OUTPUT->notification(
+                            get_string(
+                                'couldnotextractpdf',
+                                'offlinequiz_rimport',
+                                $realfilename
+                            ),
+                            'notifyproblem'
+                        );
+                    }
+
+                    $pdfs = true;
+                }
+            }
+            if ($pdfs || empty($files)) {
                 $files = get_directory_list($tempdir);
             }
 
