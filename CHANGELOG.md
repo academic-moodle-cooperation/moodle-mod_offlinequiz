@@ -1,5 +1,9 @@
 CHANGELOG
 =========
+5.1.3
+-----------------
+* [Security] Fixed another remote code execution with uploading arbitrary files.
+
 5.1.2
 -----------------
 * [Bug] Fixed that the correction of results did not update the grades
