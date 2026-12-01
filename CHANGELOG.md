@@ -1,5 +1,9 @@
 CHANGELOG
 =========
+4.5.5
+-----------------
+* [Security] Fixed another remote code execution with uploading arbitrary files.
+
 4.5.4 
 -----------------
 * [Security] Fixed a remote code execution with uploading arbitrary files. Thanks for the disclosure to https://global.ptsecurity.com/en/
