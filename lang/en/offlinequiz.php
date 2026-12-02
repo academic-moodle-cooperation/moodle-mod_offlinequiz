@@ -123,6 +123,7 @@ $string['createquiz'] = 'Create forms';
 $string['csvformat'] = 'Comma separated values text file (CSV)';
 $string['csvplus1format'] = 'Text file with raw data (CSV)';
 $string['csvpluspointsformat'] = 'Text file with points (CSV)';
+$string['couldnotextractpages'] = 'Could not extract pages of the file.';
 $string['darkgray'] = 'Dark grey';
 $string['decimalplaces'] = 'Decimal places in grades';
 $string['decimalplaces_help'] = 'This setting specifies the number of digits shown after the decimal point when displaying grades. It only affects the display of grades, not the grades stored in the database, nor the internal calculations, which are carried out to full accuracy.';

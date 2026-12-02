@@ -1173,8 +1173,10 @@ class offlinequiz_page_scanner {
         $tempdst = $CFG->tempdir . "/$uniquename" . "_dst.png";
         if (imagepng($this->image, $tempsrc)) {
             $command = [
-                'convert %s -rotate 180 %s',
+                'convert',
                 $tempsrc,
+                '-rotate',
+                '180',
                 $tempdst,
             ];
 
@@ -1271,8 +1273,10 @@ class offlinequiz_page_scanner {
         $tempdst = $CFG->tempdir . "/$uniquename" . "_dst.png";
         if (imagepng($this->image, $tempsrc)) {
             $command = [
-                'convert %s -rotate 180 %s',
+                'convert',
                 $tempsrc,
+                '-rotate',
+                '90',
                 $tempdst,
             ];
 
