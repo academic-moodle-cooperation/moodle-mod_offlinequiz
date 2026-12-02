@@ -415,7 +415,7 @@ switch ($mode) {
             echo '<br />&nbsp;<br /></div>';
         }
         if ($action == 'uncheck' && $participantids = optional_param_array('participantid', [], PARAM_INT)) {
-            confirm_sesskey();
+            require_sesskey();
             foreach ($participantids as $participantid) {
                 $sql = "SELECT p.id
                           FROM {offlinequiz_p_lists} l
@@ -443,6 +443,7 @@ switch ($mode) {
             }
         }
         if ($action == 'check' && $participantids = optional_param_array('participantid', [], PARAM_INT)) {
+            require_sesskey();
             foreach ($participantids as $participantid) {
                 $sql = "SELECT p.id
                           FROM {offlinequiz_p_lists} l
@@ -619,6 +620,7 @@ switch ($mode) {
         $tempdir = optional_param('tempdir', 0, PARAM_PATH);
 
         if ($newfile = optional_param('newfile', '', PARAM_INT)) {
+            require_sesskey();
             if ($fromform = $importform->get_data()) {
                 @raise_memory_limit('128M');
                 $offlinequizconfig->papergray = $offlinequiz->papergray;
@@ -801,6 +803,7 @@ switch ($mode) {
                 redirect($url);
             }
         } else if ($action == 'delete') {
+            require_sesskey();
             // Some pages need to be deleted.
             $pageids = optional_param_array('pageid', [], PARAM_INT);
             foreach ($pageids as $pageid) {

@@ -48,6 +48,11 @@ require_login($course->id, false, $cm);
 if (!$context = context_module::instance($cm->id)) {
     throw new \moodle_exception("The context for the course module with ID $cm->id is missing");
 }
+// CSRF protection for all state-changing operations.
+if ($forcenew || $forcepdfnew || ($mode === 'createpdfs' && !$offlinequiz->docscreated)) {
+    // Validate Moodle session key.
+    require_sesskey();
+}
 $offlinequiz->cmid = $cm->id;
 
 $coursecontext = context_course::instance($course->id);
@@ -214,10 +219,11 @@ if ($mode == 'preview') {
             echo $OUTPUT->single_button($buttonurl, get_string('reloadquestionlist', 'offlinequiz'));
         }
         $buttonoptions['mode'] = 'createpdfs';
+        $buttonoptions['sesskey'] = sesskey();
         echo $OUTPUT->single_button(
             new moodle_url('/mod/offlinequiz/createquiz.php', $buttonoptions),
             get_string('createpdfforms', 'offlinequiz'),
-            'get',
+            'post',
             ['type' => 'primary']
         );
 
@@ -231,12 +237,13 @@ if ($mode == 'preview') {
         echo $OUTPUT->single_button(
             $createformsurl,
             get_string('createpdfs', 'offlinequiz'),
-            'get'
+            'post'
         );
         echo "</p>";
     }
     // Shuffle again if no scanned pages.
     if ($forcenew) {
+        require_sesskey();
         if ($offlinequiz->docscreated || $hasscannedpages) {
             echo $OUTPUT->notification(get_string('formsexist', 'offlinequiz'), 'notifyproblem');
         } else {
@@ -388,13 +395,14 @@ if ($mode == 'preview') {
         unset($buttonoptions);
         $buttonoptions['q'] = $offlinequiz->id;
         $buttonoptions['mode'] = 'createpdfs';
+        $buttonoptions['sesskey'] = sesskey();
         $buttonurl = new moodle_url('/mod/offlinequiz/createquiz.php', $buttonoptions);
         if ($forcepdfnew) {
             echo '<div class="singlebutton">';
-            echo $OUTPUT->single_button($buttonurl, get_string('createpdfforms', 'offlinequiz'), 'get');
+            echo $OUTPUT->single_button($buttonurl, get_string('createpdfforms', 'offlinequiz'), 'post');
             echo '</div>';
         } else {
-            $actionurl = new moodle_url('/mod/offlinequiz/createquiz.php', ['q' => $offlinequiz->id, 'mode' => 'createpdfs']);
+            $actionurl = new moodle_url('/mod/offlinequiz/createquiz.php', ['q' => $offlinequiz->id, 'mode' => 'createpdfs', 'sesskey' => sesskey()]);
             echo $OUTPUT->render_from_template(
                 'mod_offlinequiz/delete_documents_button',
                 ['actionurl' => $actionurl->out()]

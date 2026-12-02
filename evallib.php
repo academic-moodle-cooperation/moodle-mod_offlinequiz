@@ -1118,7 +1118,7 @@ function offlinequiz_process_scanned_participants_page(
  */
 function offlinequiz_submit_scanned_participants_page($offlinequiz, $scannedpage, $choicesdata) {
     global $DB, $OUTPUT;
-
+    require_sesskey();
     if (
         !$list = $DB->get_record('offlinequiz_p_lists', ['offlinequizid' => $offlinequiz->id,
             'listnumber' => $scannedpage->listnumber])

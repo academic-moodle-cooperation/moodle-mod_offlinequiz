@@ -136,6 +136,7 @@ if ($action == 'load') {
 
 // Action cancel.
 if ($action == 'cancel') {
+    require_sesskey();
     $scannedpage->filename = $origfilename;
     $scannedpage->listnumber = $origlistnumber;
     $scannedpage->status = $origstatus;
