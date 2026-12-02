@@ -149,6 +149,7 @@ class report extends default_report {
                         $resultid && $todelete = $DB->get_record(
                             'offlinequiz_results',
                             ['id' => $resultid,
+                            'offlinequizid' => $offlinequiz->id,
                             ]
                         )
                     ) {

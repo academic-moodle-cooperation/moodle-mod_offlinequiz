@@ -133,7 +133,15 @@ switch ($mode) {
                 // Print the heading.
                 echo $OUTPUT->heading_with_help(get_string('editlists', 'offlinequiz'), 'participants', 'offlinequiz');
                 if (confirm_sesskey()) {
-                    if ($list = $DB->get_record('offlinequiz_p_lists', ['id' => required_param('listid', PARAM_INT)])) {
+                    if (
+                        $list = $DB->get_record(
+                            'offlinequiz_p_lists',
+                            [
+                            'id' => required_param('listid', PARAM_INT),
+                            'offlinequizid' => $offlinequiz->id,
+                            ]
+                        )
+                    ) {
                         $DB->delete_records('offlinequiz_participants', ['listid' => $list->id]);
                         $DB->delete_records('offlinequiz_p_lists', ['id' => $list->id]);
                     }
@@ -154,7 +162,7 @@ switch ($mode) {
                         $record->listnumber = $last->maxlist + 1;
                         $DB->insert_record('offlinequiz_p_lists', $record);
                     } else {
-                        $DB->set_field('offlinequiz_p_lists', 'name', $data->name, ['id' => $data->listid]);
+                        $DB->set_field('offlinequiz_p_lists', 'name', $data->name, ['id' => $data->listid, 'offlinequizid' => $offlinequiz->id]);
                     }
                 }
                 $url = new moodle_url(

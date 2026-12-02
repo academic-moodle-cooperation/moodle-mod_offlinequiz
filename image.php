@@ -42,7 +42,7 @@ if (!$result = $DB->get_record('offlinequiz_results', ['id' => $resultid])) {
         $scannedpage->offlinequizid
     );
 }
-if (!$scannedpage = $DB->get_record('offlinequiz_scanned_pages', ['id' => $pageid])) {
+if (!$scannedpage = $DB->get_record('offlinequiz_scanned_pages', ['id' => $pageid, 'resultid' => $result->id])) {
     throw new \moodle_exception(
         'nopage',
         'offlinequiz',

@@ -379,7 +379,7 @@ function offlinequiz_question_preview_pluginfile(
     $forcedownload,
     $options = []
 ) {
-     global $CFG;
+     global $CFG, $DB;
 
     require_once($CFG->dirroot . '/mod/offlinequiz/locallib.php');
     require_once($CFG->dirroot . '/lib/questionlib.php');
@@ -387,9 +387,11 @@ function offlinequiz_question_preview_pluginfile(
     [$context, $course, $cm] = get_context_info_array($previewcontext->id);
     require_login($course, false, $cm);
 
-    // We assume that only trusted people can see this report. There is no real way to
-    // validate questionid, because of the complexity of random questions.
     require_capability('mod/offlinequiz:viewreports', $context);
+
+    if (!$DB->record_exists('offlinequiz_group_questions', ['offlinequizid' => $cm->instance, 'questionid' => $questionid])) {
+        send_file_not_found();
+    }
 
     $fs = get_file_storage();
     $relativepath = implode('/', $args);
