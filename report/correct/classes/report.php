@@ -170,12 +170,12 @@ class report extends default_report {
             $row = [
                     '<input type="checkbox" name="p' . $page->id . '" value="' . $page->id . '" class="select-multiple-checkbox"/>',
                     $counter . '&nbsp;',
-                    $page->userkey,
-                    $groupstr,
+                    s($page->userkey),
+                    s($groupstr),
                     empty($page->pagenumber) ? '?' : $page->pagenumber,
                     userdate($page->time, $strtimeformat),
-                    $errorstr,
-                    $page->info,
+                    s($errorstr),
+                    s($page->info),
                     $actionlink,
             ];
             $table->add_data($row);
