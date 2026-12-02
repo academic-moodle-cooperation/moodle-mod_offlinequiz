@@ -113,6 +113,15 @@ if (!has_capability('mod/offlinequiz:viewreports', $context) && $result->userid 
     );
 }
 
+if (offlinequiz_results_open($offlinequiz)) {
+    throw new \moodle_exception(
+        'noaccess',
+        'offlinequiz',
+        $CFG->wwwroot . '/course/view.php?id=' . $COURSE->id,
+        $scannedpage->offlinequizid
+    );
+}
+
 $options = offlinequiz_get_review_options($offlinequiz, $result, $context);
 
 if (!$options->sheetfeedback && !$options->gradedsheetfeedback) {

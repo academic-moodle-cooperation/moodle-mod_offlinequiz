@@ -78,7 +78,13 @@ require_login($course->id, false, $cm);
 $context = context_module::instance($cm->id);
 require_capability('mod/offlinequiz:attempt', $context);
 
-if (!has_capability('mod/offlinequiz:viewreports', $context) && ($USER->id != $result->userid)) {
+if (
+    (
+        !has_capability('mod/offlinequiz:viewreports', $context)
+        && ($USER->id != $result->userid)
+    )
+    || !offlinequiz_results_open($offlinequiz)
+) {
     echo $OUTPUT->header();
     echo $OUTPUT->notification(get_string('cannotreview', 'offlinequiz'));
     echo $OUTPUT->close_window_button();

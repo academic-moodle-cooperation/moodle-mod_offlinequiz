@@ -112,17 +112,6 @@ $capabilities = [
             'manager' => CAP_ALLOW,
         ],
     ],
-
-    // Delete attempts using the overview report.
-    'mod/offlinequiz:deleteattempts' => [
-
-        'captype' => 'write',
-        'contextlevel' => CONTEXT_MODULE,
-        'legacy' => [
-            'editingteacher' => CAP_ALLOW,
-            'manager' => CAP_ALLOW,
-        ],
-    ],
     // Change the way how answer sheets are evaluated.
     'mod/offlinequiz:changeevaluationmode' => [
 
