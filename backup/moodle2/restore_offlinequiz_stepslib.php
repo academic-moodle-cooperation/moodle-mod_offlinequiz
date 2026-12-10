@@ -367,7 +367,7 @@ class restore_offlinequiz_activity_structure_step extends restore_questions_acti
         $this->set_mapping('offlinequiz_groupquestion', $oldid, $newitemid);
         // Backups >= 2024071203 contain the question_references in the XML and are handled
         // by process_question_reference(). Only create them here for older backups.
-            if ($this->task->get_old_moduleversion() < 2024071203) {
+        if ($this->task->get_old_moduleversion() < 2024071203) {
             $data = (object) $data;
             $data->usingcontextid = $this->task->get_contextid();
             $data->itemid = $newitemid;
