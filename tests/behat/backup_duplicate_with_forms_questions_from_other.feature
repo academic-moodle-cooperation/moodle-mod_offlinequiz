@@ -39,10 +39,9 @@ Feature: Duplicate an offlinequiz with questions from another course and with cr
     Given I am on the "C1" course page logged in as teacher1
     And I turn editing mode on
     And I duplicate "testofflinequiz" activity
-    And I am on the "testofflinequiz (copy)" "offlinequiz activity"
+    And I am on the "testofflinequiz (copy)" "offlinequiz activity" page
     And I follow "Forms"
     And I press "Create forms"
-    And I create the forms for the offlinequiz "testofflinequiz (copy)"
     And I am on the "C1" course page
     When I duplicate "testofflinequiz (copy)" activity
     Then I should see "testofflinequiz (copy) (copy)" in the "region-main" "region"

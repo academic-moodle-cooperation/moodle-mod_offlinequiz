@@ -1,4 +1,4 @@
-@mod @mod_offlinequiz @oqquestionbank @amc @debug
+@mod @mod_offlinequiz @oqquestionbank @amc
 Feature: See if I can edit questions in only one group
   In order to create the forms of an offline quiz
   As a teacher
