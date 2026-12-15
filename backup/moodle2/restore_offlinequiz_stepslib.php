@@ -193,7 +193,22 @@ class restore_offlinequiz_activity_structure_step extends restore_questions_acti
         $oldid = $data->id;
 
         $question = $this->get_mapping('question', $data->questionid);
-        $data->questionid = $question->newitemid;
+        if ($question && !empty($question->newitemid)) {
+            // Question was part of the backup and has been restored/mapped.
+            $data->questionid = $question->newitemid;
+        } else if ($DB->record_exists('question', ['id' => $data->questionid])) {
+            // Question lives in a question bank outside of the backup (e.g. another course)
+            // and was not restored. Keep the existing question id, like in
+            // process_offlinequiz_groupquestion().
+            $question = null;
+        } else {
+            throw new moodle_exception(
+                'generalexceptionmessage',
+                'error',
+                '',
+                'Cannot restore question attempt: question ' . $data->questionid . ' not found.'
+            );
+        }
 
         $data->questionusageid = $this->get_new_parentid($nameprefix . 'question_usage');
 
@@ -208,10 +223,10 @@ class restore_offlinequiz_activity_structure_step extends restore_questions_acti
         $newitemid = $DB->insert_record('question_attempts', $data);
 
         $this->set_mapping($nameprefix . 'question_attempt', $oldid, $newitemid);
-        if (isset($question->info->qtype)) {
+        if ($question && isset($question->info->qtype)) {
             $qtype = $question->info->qtype;
         } else {
-            $qtype = $DB->get_record('question', ['id' => $data->questionid])->qtype;
+            $qtype = $DB->get_field('question', 'qtype', ['id' => $data->questionid], MUST_EXIST);
         }
         $this->qtypes[$newitemid] = $qtype;
         $this->newquestionids[$newitemid] = $data->questionid;
@@ -230,6 +245,17 @@ class restore_offlinequiz_activity_structure_step extends restore_questions_acti
         if ($entry = $this->get_mappingid('question_bank_entry', $data->questionbankentryid)) {
             $data->questionbankentryid = $entry;
         }
+
+        $key = [
+            'usingcontextid' => $data->usingcontextid,
+            'component' => $data->component,
+            'questionarea' => $data->questionarea,
+            'itemid' => $data->itemid,
+        ];
+        if ($DB->record_exists('question_references', $key)) {
+            return;
+        }
+        unset($data->id);
         $DB->insert_record('question_references', $data);
     }
     /**
@@ -339,7 +365,9 @@ class restore_offlinequiz_activity_structure_step extends restore_questions_acti
         }
         $newitemid = $DB->insert_record('offlinequiz_group_questions', $data);
         $this->set_mapping('offlinequiz_groupquestion', $oldid, $newitemid);
-        if ($this->task->get_old_moduleversion() < 2022071500 || $newid == false) {
+        // Backups >= 2024071203 contain the question_references in the XML and are handled
+        // by process_question_reference(). Only create them here for older backups.
+        if ($this->task->get_old_moduleversion() < 2024071203) {
             $data = (object) $data;
             $data->usingcontextid = $this->task->get_contextid();
             $data->itemid = $newitemid;
