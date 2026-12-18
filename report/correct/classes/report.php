@@ -195,9 +195,10 @@ class report extends default_report {
      */
     public function display($offlinequiz, $cm, $course) {
         global $CFG, $DB, $OUTPUT;
-        require_capability('moodle/site:accessallgroups', $this->context);
 
         $this->context = context_module::instance($cm->id);
+
+        require_capability('moodle/site:accessallgroups', $this->context);
 
         $pageoptions = [];
         $pageoptions['id'] = $cm->id;
